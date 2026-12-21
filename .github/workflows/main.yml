@@ -1,0 +1,51 @@
+
+from kivy.app import App
+from kivy.lang import Builder
+from kivy.uix.boxlayout import BoxLayout
+
+KV = """
+BoxLayout:
+    orientation: "vertical"
+    padding: 20
+    spacing: 15
+
+    Label:
+        text: "AI Creative Studio"
+        font_size: "26sp"
+        bold: True
+
+    Spinner:
+        id: lang
+        text: "اردو"
+        values: ["اردو", "English"]
+
+    Label:
+        text: "اپنا خیال لکھیں"
+
+    TextInput:
+        id: prompt
+        hint_text: "یہاں اپنا پرامپٹ لکھیں"
+        multiline: True
+
+    Spinner:
+        id: mode
+        text: "تصویر"
+        values: ["تصویر", "ویڈیو", "تحریر", "آواز"]
+
+    Button:
+        text: "شروع کریں"
+        size_hint_y: None
+        height: "50dp"
+        on_press: result.text = "آپ کا پرامپٹ موصول ہوگیا!"
+
+    Label:
+        id: result
+        text: "خوش آمدید!"
+"""
+
+class CreativeStudio(App):
+    def build(self):
+        self.title = "AI Creative Studio"
+        return Builder.load_string(KV)
+
+CreativeStudio().run()
